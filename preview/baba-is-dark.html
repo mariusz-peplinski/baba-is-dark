@@ -1,0 +1,235 @@
+<title>Baba Is Dark</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;700&family=Source+Sans+3:wght@400;600&family=Pixelify+Sans:wght@600&display=swap">
+<style>
+:root{color-scheme:dark;--page:#0e0f12;--ink:#cfcbc4;--muted:#807c76;--rule:#25272c;--accent:#e6c77a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:'Source Sans 3',system-ui,Segoe UI,sans-serif;font-size:16px;line-height:1.5;padding-block:36px 56px;padding-inline:16px}
+.wrap{max-width:1280px;margin:0 auto;display:grid;gap:36px}
+header{display:grid;gap:8px}
+.eyebrow{font-family:'Pixelify Sans','Source Code Pro',monospace;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:'Pixelify Sans','Source Code Pro',monospace;font-weight:600;font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0;text-wrap:balance;color:#e9e5dd}
+h1 em{font-style:normal;color:var(--accent)}
+header p{margin:0;max-width:62ch;color:var(--ink)}
+.variants{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,470px),1fr));gap:28px}
+.variant{display:grid;gap:14px;align-content:start}
+.vhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.vhead h2{margin:0;font-size:20px;font-weight:600;color:#e9e5dd}
+.vhead .meta{font-family:'Source Code Pro',ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.vhead .meta b{color:var(--ink);font-weight:500}
+.term{background:var(--bg);color:var(--fg);border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.04);font-family:'Source Code Pro',ui-monospace,Consolas,monospace;font-weight:500;font-size:13px;line-height:1.55}
+.tabs{display:flex;align-items:stretch;background:var(--tabbg);font-size:12px;line-height:1}
+.tab{padding:7px 14px;color:var(--tabfg)}
+.tab.on{background:var(--bg);color:var(--fg)}
+.tab.plus{margin-left:auto;padding-inline:12px}
+.pane{padding:12px 14px 14px;overflow-x:auto}
+.pane+.pane{border-top:1px solid var(--split)}
+pre{margin:0;font:inherit;white-space:pre}
+.c0{color:var(--c0)}.c1{color:var(--c1)}.c2{color:var(--c2)}.c3{color:var(--c3)}.c4{color:var(--c4)}.c5{color:var(--c5)}.c6{color:var(--c6)}.c7{color:var(--c7)}
+.c8{color:var(--c8)}.c9{color:var(--c9)}.c10{color:var(--c10)}.c11{color:var(--c11)}.c12{color:var(--c12)}.c13{color:var(--c13)}.c14{color:var(--c14)}.c15{color:var(--c15)}
+.o{color:var(--orange)}
+.b{font-weight:700}
+.sel{background:var(--sel);color:var(--selfg)}
+.cur{display:inline-block;width:2px;height:1.15em;background:var(--cursor);vertical-align:text-bottom;margin-left:1px;border-radius:1px}
+.swatches{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px 6px;padding:12px 14px 14px;background:var(--tabbg)}
+.sw{min-width:0}
+.sw i{display:block;height:30px;border-radius:4px;background:var(--x)}
+.sw span{display:block;margin-top:4px;font-family:'Source Code Pro',ui-monospace,Consolas,monospace;font-size:10px;letter-spacing:.01em;color:var(--c8);white-space:nowrap;overflow:hidden;text-overflow:clip;font-variant-numeric:tabular-nums}
+.sw small{display:block;font-family:'Source Sans 3',system-ui,sans-serif;font-size:10.5px;color:var(--c8);opacity:.85;white-space:nowrap;overflow:hidden}
+.sw.bordered i{box-shadow:inset 0 0 0 1px var(--split)}
+.legend{font-size:14px;color:var(--muted);margin:0}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;border-top:1px solid var(--rule);padding-top:28px}
+.notes h3{margin:0 0 8px;font-size:15px;font-weight:600;color:#e9e5dd;letter-spacing:.01em}
+.notes p{margin:0 0 8px;max-width:60ch}
+.strip{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 6px}
+.strip i{display:block;width:22px;height:22px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+code{font-family:'Source Code Pro',ui-monospace,Consolas,monospace;font-size:.92em;background:#17181c;padding:1px 5px;border-radius:4px;color:#dcd8d0}
+pre.lua{font-family:'Source Code Pro',ui-monospace,Consolas,monospace;font-size:13px;background:#17181c;border-radius:8px;padding:12px 14px;color:#dcd8d0;overflow-x:auto}
+@media (max-width:560px){.swatches{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">WezTerm · color scheme</div>
+    <h1>BABA IS <em>DARK</em></h1>
+    <p>Dwa warianty tego samego schematu. Kolory akcentów są identyczne; różni się tylko temperatura tła, tekstu i szarości. Podgląd używa Source Code Pro (odpowiednik Twojego SauceCodePro), 13&nbsp;px, waga Medium.</p>
+  </header>
+  <div class="variants">
+    
+<section class="variant" style="--bg:#11151a;--fg:#aeb1b5;--tabbg:#0a0e12;--tabfg:#666c74;--split:#3d434a;--sel:#213549;--selfg:#dbdee3;--cursor:#e7d587;--orange:#e5974c;--c0:#292e35;--c1:#e06479;--c2:#8db456;--c3:#e0b85c;--c4:#599fd8;--c5:#d387c2;--c6:#6cc7d7;--c7:#a8abaf;--c8:#666c74;--c9:#f97389;--c10:#9dc861;--c11:#f7cb65;--c12:#65b2f1;--c13:#ea97d8;--c14:#74ddee;--c15:#dbdee3">
+  <div class="vhead">
+    <h2>Chłodny</h2>
+    <span class="meta">tło <b>#11151a</b> · tekst <b>#aeb1b5</b> · kontrast <b>8.5:1</b></span>
+  </div>
+  <div class="term">
+    <div class="tabs"><span class="tab on">1: pwsh</span><span class="tab">2: nvim</span><span class="tab">3: ssh baba</span><span class="tab plus">+</span></div>
+    <div class="pane"><pre><span class="c2 b">❯</span> ls -la
+<span class="c8">drwxr-xr-x</span>  <span class="c3">4.0K</span>  <span class="c4 b">.config/</span>
+<span class="c8">drwxr-xr-x</span>  <span class="c3">4.0K</span>  <span class="c4 b">projects/</span>
+<span class="c8">-rwxr-xr-x</span>  <span class="c3">1.2K</span>  <span class="c2">build.ps1</span>
+<span class="c8">-rw-r--r--</span>  <span class="c3">2.5K</span>  .wezterm.lua
+<span class="c8">-rw-r--r--</span>  <span class="c3">318K</span>  <span class="c5">screenshot.png</span>
+<span class="c8">-rw-r--r--</span>  <span class="c3"> 12M</span>  <span class="c1">archive.tar.gz</span>
+<span class="c8">lrwxrwxrwx</span>  <span class="c3">  27</span>  <span class="c6">current</span> -&gt; projects/baba
+
+<span class="c2 b">❯</span> git status -sb
+<span class="c8">##</span> <span class="c2">main</span>...<span class="c1">origin/main</span> [ahead <span class="c2">1</span>]
+ <span class="c1">M</span> .wezterm.lua
+<span class="c2">A</span>  colors/baba-is-dark-cool.toml
+<span class="c1">??</span> notes.md
+
+<span class="c2 b">❯</span> git diff
+<span class="b">diff --git a/.wezterm.lua b/.wezterm.lua</span>
+<span class="c6">@@ -14,7 +14,8 @@</span> config.harfbuzz_features = { 'calt=1', 'liga=1', 'clig=1' }
+ -- color scheme
+<span class="c1">-config.color_scheme = 'Mariana'</span>
+<span class="c2">+config.color_scheme_dirs = { wezterm.home_dir .. '/.config/wezterm/colors' }</span>
+<span class="c2">+config.color_scheme = 'Baba Is Dark (Cool)'</span>
+
+<span class="c2 b">❯</span> cargo build
+   <span class="c2 b">Compiling</span> baba v0.1.0 (C:\Users\marez\projects\baba)
+<span class="c3 b">warning</span><span class="b">: unused variable: `keke`</span>
+<span class="c1 b">error[E0308]</span><span class="b">: mismatched types</span>
+  <span class="c4 b">--&gt;</span> src/main.rs:12:18
+    <span class="c2 b">Finished</span> dev [unoptimized] target(s) in 0.42s</pre></div>
+    <div class="pane"><pre><span class="c8">  1 </span><span class="c5">local</span> wezterm = <span class="c4">require</span> <span class="c2">'wezterm'</span>
+<span class="c8">  2 </span><span class="c5">local</span> config = wezterm.<span class="c4">config_builder</span>()
+<span class="c8">  3 </span>
+<span class="c8">  4 </span><span class="c8">-- font: SauceCodePro, medium, lekko rozsunięte linie</span>
+<span class="c8">  5 </span>config.font = wezterm.<span class="c4">font</span>(<span class="c2">'SauceCodePro Nerd Font'</span>, { weight = <span class="c2">'Medium'</span> })
+<span class="c8">  6 </span>config.font_size = <span class="c3">12.0</span>
+<span class="c8">  7 </span>config.line_height = <span class="c3">1.05</span>
+<span class="c8">  8 </span>
+<span class="c8">  9 </span><span class="sel">config.window_padding = { left = <span class="c3">10</span>, right = <span class="c3">10</span>, top = <span class="c3">8</span>, bottom = <span class="c3">6</span> }</span>
+<span class="c8"> 10 </span>config.default_cursor_style = <span class="c2">'SteadyBar'</span>
+<span class="c8"> 11 </span>config.color_scheme = <span class="c2">'Baba Is Dark (Cool)'</span><span class="cur"></span>
+<span class="c8"> 12 </span>
+<span class="c8"> 13 </span><span class="c5">if</span> <span class="c5">not</span> config.keys <span class="c5">then</span> config.keys = {} <span class="c5">end</span>
+<span class="c8"> 14 </span><span class="c5">return</span> config</pre></div>
+    <div class="swatches">
+      <div class="sw bordered" style="--x:#292e35"><i></i><span>#292e35</span><small>0 black</small></div>
+      <div class="sw" style="--x:#e06479"><i></i><span>#e06479</span><small>1 red</small></div>
+      <div class="sw" style="--x:#8db456"><i></i><span>#8db456</span><small>2 green</small></div>
+      <div class="sw" style="--x:#e0b85c"><i></i><span>#e0b85c</span><small>3 yellow</small></div>
+      <div class="sw" style="--x:#599fd8"><i></i><span>#599fd8</span><small>4 blue</small></div>
+      <div class="sw" style="--x:#d387c2"><i></i><span>#d387c2</span><small>5 magenta</small></div>
+      <div class="sw" style="--x:#6cc7d7"><i></i><span>#6cc7d7</span><small>6 cyan</small></div>
+      <div class="sw" style="--x:#a8abaf"><i></i><span>#a8abaf</span><small>7 white</small></div>
+      <div class="sw" style="--x:#666c74"><i></i><span>#666c74</span><small>8 brblack</small></div>
+      <div class="sw" style="--x:#f97389"><i></i><span>#f97389</span><small>9 brred</small></div>
+      <div class="sw" style="--x:#9dc861"><i></i><span>#9dc861</span><small>10 brgreen</small></div>
+      <div class="sw" style="--x:#f7cb65"><i></i><span>#f7cb65</span><small>11 bryellow</small></div>
+      <div class="sw" style="--x:#65b2f1"><i></i><span>#65b2f1</span><small>12 brblue</small></div>
+      <div class="sw" style="--x:#ea97d8"><i></i><span>#ea97d8</span><small>13 brmagenta</small></div>
+      <div class="sw" style="--x:#74ddee"><i></i><span>#74ddee</span><small>14 brcyan</small></div>
+      <div class="sw" style="--x:#dbdee3"><i></i><span>#dbdee3</span><small>15 brwhite</small></div>
+      <div class="sw bordered" style="--x:#11151a"><i></i><span>#11151a</span><small>tło</small></div>
+      <div class="sw bordered" style="--x:#0a0e12"><i></i><span>#0a0e12</span><small>pasek kart</small></div>
+      <div class="sw" style="--x:#213549"><i></i><span>#213549</span><small>zaznaczenie</small></div>
+      <div class="sw" style="--x:#3d434a"><i></i><span>#3d434a</span><small>podział paneli</small></div>
+      <div class="sw" style="--x:#aeb1b5"><i></i><span>#aeb1b5</span><small>tekst</small></div>
+      <div class="sw" style="--x:#e7d587"><i></i><span>#e7d587</span><small>kursor</small></div>
+      <div class="sw" style="--x:#e5974c"><i></i><span>#e5974c</span><small>16 orange</small></div>
+      <div class="sw" style="--x:#ea9bc7"><i></i><span>#ea9bc7</span><small>17 pink</small></div>
+    </div>
+  </div>
+  <p class="legend">Tło niebiesko-szare, jak plansze w Baba Is You.</p>
+</section>
+
+    
+<section class="variant" style="--bg:#161512;--fg:#b3b1ae;--tabbg:#0f0d0b;--tabfg:#6e6b67;--split:#45423e;--sel:#432a36;--selfg:#e0ddda;--cursor:#e7d587;--orange:#e5974c;--c0:#302d2a;--c1:#e06479;--c2:#8db456;--c3:#e0b85c;--c4:#599fd8;--c5:#d387c2;--c6:#6cc7d7;--c7:#adaaa7;--c8:#6e6b67;--c9:#f97389;--c10:#9dc861;--c11:#f7cb65;--c12:#65b2f1;--c13:#ea97d8;--c14:#74ddee;--c15:#e0ddda">
+  <div class="vhead">
+    <h2>Ledwie ciepły</h2>
+    <span class="meta">tło <b>#161512</b> · tekst <b>#b3b1ae</b> · kontrast <b>8.5:1</b></span>
+  </div>
+  <div class="term">
+    <div class="tabs"><span class="tab on">1: pwsh</span><span class="tab">2: nvim</span><span class="tab">3: ssh baba</span><span class="tab plus">+</span></div>
+    <div class="pane"><pre><span class="c2 b">❯</span> ls -la
+<span class="c8">drwxr-xr-x</span>  <span class="c3">4.0K</span>  <span class="c4 b">.config/</span>
+<span class="c8">drwxr-xr-x</span>  <span class="c3">4.0K</span>  <span class="c4 b">projects/</span>
+<span class="c8">-rwxr-xr-x</span>  <span class="c3">1.2K</span>  <span class="c2">build.ps1</span>
+<span class="c8">-rw-r--r--</span>  <span class="c3">2.5K</span>  .wezterm.lua
+<span class="c8">-rw-r--r--</span>  <span class="c3">318K</span>  <span class="c5">screenshot.png</span>
+<span class="c8">-rw-r--r--</span>  <span class="c3"> 12M</span>  <span class="c1">archive.tar.gz</span>
+<span class="c8">lrwxrwxrwx</span>  <span class="c3">  27</span>  <span class="c6">current</span> -&gt; projects/baba
+
+<span class="c2 b">❯</span> git status -sb
+<span class="c8">##</span> <span class="c2">main</span>...<span class="c1">origin/main</span> [ahead <span class="c2">1</span>]
+ <span class="c1">M</span> .wezterm.lua
+<span class="c2">A</span>  colors/baba-is-dark-warm.toml
+<span class="c1">??</span> notes.md
+
+<span class="c2 b">❯</span> git diff
+<span class="b">diff --git a/.wezterm.lua b/.wezterm.lua</span>
+<span class="c6">@@ -14,7 +14,8 @@</span> config.harfbuzz_features = { 'calt=1', 'liga=1', 'clig=1' }
+ -- color scheme
+<span class="c1">-config.color_scheme = 'Mariana'</span>
+<span class="c2">+config.color_scheme_dirs = { wezterm.home_dir .. '/.config/wezterm/colors' }</span>
+<span class="c2">+config.color_scheme = 'Baba Is Dark (Warm)'</span>
+
+<span class="c2 b">❯</span> cargo build
+   <span class="c2 b">Compiling</span> baba v0.1.0 (C:\Users\marez\projects\baba)
+<span class="c3 b">warning</span><span class="b">: unused variable: `keke`</span>
+<span class="c1 b">error[E0308]</span><span class="b">: mismatched types</span>
+  <span class="c4 b">--&gt;</span> src/main.rs:12:18
+    <span class="c2 b">Finished</span> dev [unoptimized] target(s) in 0.42s</pre></div>
+    <div class="pane"><pre><span class="c8">  1 </span><span class="c5">local</span> wezterm = <span class="c4">require</span> <span class="c2">'wezterm'</span>
+<span class="c8">  2 </span><span class="c5">local</span> config = wezterm.<span class="c4">config_builder</span>()
+<span class="c8">  3 </span>
+<span class="c8">  4 </span><span class="c8">-- font: SauceCodePro, medium, lekko rozsunięte linie</span>
+<span class="c8">  5 </span>config.font = wezterm.<span class="c4">font</span>(<span class="c2">'SauceCodePro Nerd Font'</span>, { weight = <span class="c2">'Medium'</span> })
+<span class="c8">  6 </span>config.font_size = <span class="c3">12.0</span>
+<span class="c8">  7 </span>config.line_height = <span class="c3">1.05</span>
+<span class="c8">  8 </span>
+<span class="c8">  9 </span><span class="sel">config.window_padding = { left = <span class="c3">10</span>, right = <span class="c3">10</span>, top = <span class="c3">8</span>, bottom = <span class="c3">6</span> }</span>
+<span class="c8"> 10 </span>config.default_cursor_style = <span class="c2">'SteadyBar'</span>
+<span class="c8"> 11 </span>config.color_scheme = <span class="c2">'Baba Is Dark (Warm)'</span><span class="cur"></span>
+<span class="c8"> 12 </span>
+<span class="c8"> 13 </span><span class="c5">if</span> <span class="c5">not</span> config.keys <span class="c5">then</span> config.keys = {} <span class="c5">end</span>
+<span class="c8"> 14 </span><span class="c5">return</span> config</pre></div>
+    <div class="swatches">
+      <div class="sw bordered" style="--x:#302d2a"><i></i><span>#302d2a</span><small>0 black</small></div>
+      <div class="sw" style="--x:#e06479"><i></i><span>#e06479</span><small>1 red</small></div>
+      <div class="sw" style="--x:#8db456"><i></i><span>#8db456</span><small>2 green</small></div>
+      <div class="sw" style="--x:#e0b85c"><i></i><span>#e0b85c</span><small>3 yellow</small></div>
+      <div class="sw" style="--x:#599fd8"><i></i><span>#599fd8</span><small>4 blue</small></div>
+      <div class="sw" style="--x:#d387c2"><i></i><span>#d387c2</span><small>5 magenta</small></div>
+      <div class="sw" style="--x:#6cc7d7"><i></i><span>#6cc7d7</span><small>6 cyan</small></div>
+      <div class="sw" style="--x:#adaaa7"><i></i><span>#adaaa7</span><small>7 white</small></div>
+      <div class="sw" style="--x:#6e6b67"><i></i><span>#6e6b67</span><small>8 brblack</small></div>
+      <div class="sw" style="--x:#f97389"><i></i><span>#f97389</span><small>9 brred</small></div>
+      <div class="sw" style="--x:#9dc861"><i></i><span>#9dc861</span><small>10 brgreen</small></div>
+      <div class="sw" style="--x:#f7cb65"><i></i><span>#f7cb65</span><small>11 bryellow</small></div>
+      <div class="sw" style="--x:#65b2f1"><i></i><span>#65b2f1</span><small>12 brblue</small></div>
+      <div class="sw" style="--x:#ea97d8"><i></i><span>#ea97d8</span><small>13 brmagenta</small></div>
+      <div class="sw" style="--x:#74ddee"><i></i><span>#74ddee</span><small>14 brcyan</small></div>
+      <div class="sw" style="--x:#e0ddda"><i></i><span>#e0ddda</span><small>15 brwhite</small></div>
+      <div class="sw bordered" style="--x:#161512"><i></i><span>#161512</span><small>tło</small></div>
+      <div class="sw bordered" style="--x:#0f0d0b"><i></i><span>#0f0d0b</span><small>pasek kart</small></div>
+      <div class="sw" style="--x:#432a36"><i></i><span>#432a36</span><small>zaznaczenie</small></div>
+      <div class="sw" style="--x:#45423e"><i></i><span>#45423e</span><small>podział paneli</small></div>
+      <div class="sw" style="--x:#b3b1ae"><i></i><span>#b3b1ae</span><small>tekst</small></div>
+      <div class="sw" style="--x:#e7d587"><i></i><span>#e7d587</span><small>kursor</small></div>
+      <div class="sw" style="--x:#e5974c"><i></i><span>#e5974c</span><small>16 orange</small></div>
+      <div class="sw" style="--x:#ea9bc7"><i></i><span>#ea9bc7</span><small>17 pink</small></div>
+    </div>
+  </div>
+  <p class="legend">Tło niemal neutralne, z ledwo wyczuwalnym ciepłem; zaznaczenie w kolorze śliwki.</p>
+</section>
+
+  </div>
+  <div class="notes">
+    <div>
+      <h3>Skąd te kolory</h3>
+      <p>Punkt wyjścia to domyślna paleta Baba Is You (29 kolorów):</p>
+      <div class="strip"><i style="background:#080808" title="#080808"></i><i style="background:#0b0a0f" title="#0b0a0f"></i><i style="background:#242424" title="#242424"></i><i style="background:#737373" title="#737373"></i><i style="background:#c3c3c3" title="#c3c3c3"></i><i style="background:#ffffff" title="#ffffff"></i><i style="background:#15181f" title="#15181f"></i><i style="background:#293040" title="#293040"></i><i style="background:#3e7687" title="#3e7687"></i><i style="background:#5f9dd0" title="#5f9dd0"></i><i style="background:#83c9e5" title="#83c9e5"></i><i style="background:#411910" title="#411910"></i><i style="background:#82261b" title="#82261b"></i><i style="background:#e5533a" title="#e5533a"></i><i style="background:#e39950" title="#e39950"></i><i style="background:#692e4c" title="#692e4c"></i><i style="background:#8e5e9c" title="#8e5e9c"></i><i style="background:#4e5a94" title="#4e5a94"></i><i style="background:#9183d8" title="#9183d8"></i><i style="background:#d9386a" title="#d9386a"></i><i style="background:#ea91c9" title="#ea91c9"></i><i style="background:#303823" title="#303823"></i><i style="background:#4c5c1d" title="#4c5c1d"></i><i style="background:#5d833a" title="#5d833a"></i><i style="background:#a4b13e" title="#a4b13e"></i><i style="background:#362e23" title="#362e23"></i><i style="background:#503f25" title="#503f25"></i><i style="background:#91673f" title="#91673f"></i><i style="background:#c29e46" title="#c29e46"></i></div>
+      <p>Tło wariantu chłodnego to rozjaśnione tło plansz (#15181f). Czerwień leży między Keke (#e5533a) a różową (#d9386a), zieleń między trawą (#5d833a) a żółto-zieloną (#a4b13e), niebieski to woda (#5f9dd0), kursor to flaga. Wszystko przeliczone w OKLCH, żeby jasność i nasycenie były spójne między kolorami.</p>
+    </div>
+    <div>
+      <h3>Jak przełączyć</h3>
+      <p>Pliki leżą w <code>~/.config/wezterm/colors/</code>. W <code>.wezterm.lua</code> wystarczy zmienić nazwę, WezTerm przeładuje się sam:</p>
+<pre class="lua">config.color_scheme = 'Baba Is Dark (Cool)'
+-- albo
+config.color_scheme = 'Baba Is Dark (Warm)'</pre>
+      <p>Kontrast tekstu do tła to ok. 8.5:1 (dla porównania Gruvbox ma ~11:1, Nord ~10:1, Solarized ~6:1). Szary komentarzy ma 3.5:1, kolory akcentów od 5.5:1 w górę.</p>
+    </div>
+  </div>
+</div>

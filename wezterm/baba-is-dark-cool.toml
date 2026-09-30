@@ -1,0 +1,56 @@
+# Baba Is Dark (Cool)
+# Paleta w klimacie Baba Is You: ciemne, chłodnye szare tło, akcenty nasycone ale przełamane.
+# Akcenty są wspólne dla obu wariantów; różnią się tylko neutralne (tło, tekst, szarości, zaznaczenie).
+
+[colors]
+foreground = "#aeb1b5"
+background = "#11151a"
+
+cursor_bg = "#e7d587"
+cursor_fg = "#11151a"
+cursor_border = "#e7d587"
+
+selection_bg = "#213549"
+selection_fg = "#dbdee3"
+
+scrollbar_thumb = "#3d434a"
+split = "#3d434a"
+
+compose_cursor = "#e5974c"
+visual_bell = "#292e35"
+
+# black, red, green, yellow, blue, magenta, cyan, white
+ansi = ["#292e35", "#e06479", "#8db456", "#e0b85c", "#599fd8", "#d387c2", "#6cc7d7", "#a8abaf"]
+brights = ["#666c74", "#f97389", "#9dc861", "#f7cb65", "#65b2f1", "#ea97d8", "#74ddee", "#dbdee3"]
+
+[colors.indexed]
+16 = "#e5974c"
+17 = "#ea9bc7"
+
+[colors.tab_bar]
+background = "#0a0e12"
+
+[colors.tab_bar.active_tab]
+bg_color = "#11151a"
+fg_color = "#aeb1b5"
+
+[colors.tab_bar.inactive_tab]
+bg_color = "#0a0e12"
+fg_color = "#666c74"
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = "#292e35"
+fg_color = "#aeb1b5"
+
+[colors.tab_bar.new_tab]
+bg_color = "#0a0e12"
+fg_color = "#666c74"
+
+[colors.tab_bar.new_tab_hover]
+bg_color = "#292e35"
+fg_color = "#aeb1b5"
+
+[metadata]
+name = "Baba Is Dark (Cool)"
+author = "Mariusz"
+origin_url = ""

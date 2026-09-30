@@ -1,0 +1,31 @@
+# Palety Starship dopasowane do schematów 'Baba Is Dark' (WezTerm).
+# color_fg0 = CIEMNY tekst na pastelowych segmentach (jasny tekst na pastelach był nieczytelny),
+# color_fg1 = JASNY tekst na szarych segmentach (czas, pixi),
+# color_bg3 = ciemny klin po segmencie języków, color_bg1 = szary segment czasu.
+# W starship.toml: palette = 'baba_warm' (albo 'baba_cool').
+
+[palettes.baba_cool]
+color_fg0 = '#11151a'
+color_fg1 = '#dbdee3'
+color_bg1 = '#3d434a'
+color_bg3 = '#292e35'
+color_blue = '#599fd8'
+color_aqua = '#6cc7d7'
+color_green = '#8db456'
+color_orange = '#e5974c'
+color_purple = '#d387c2'
+color_red = '#e06479'
+color_yellow = '#e0b85c'
+
+[palettes.baba_warm]
+color_fg0 = '#161512'
+color_fg1 = '#e0ddda'
+color_bg1 = '#45423e'
+color_bg3 = '#302d2a'
+color_blue = '#599fd8'
+color_aqua = '#6cc7d7'
+color_green = '#8db456'
+color_orange = '#e5974c'
+color_purple = '#d387c2'
+color_red = '#e06479'
+color_yellow = '#e0b85c'
