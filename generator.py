@@ -1,8 +1,9 @@
-import math, os, sys
+import json, math, os, sys
 from string import Template
 
 HERE       = os.path.dirname(os.path.abspath(__file__))          # katalog repo
 INSTALL    = os.path.expanduser("~/.config/wezterm/colors")       # jeśli istnieje, TOML-e są tam kopiowane
+CLAUDE     = os.path.expanduser("~/.claude/themes")               # jeśli istnieje, motywy Claude Code są tam kopiowane
 
 # ---------- colour math (sRGB <-> OKLCH, WCAG contrast) ----------
 def srgb_to_lin(c): return c/12.92 if c <= 0.04045 else ((c+0.055)/1.055)**2.4
@@ -362,6 +363,53 @@ def itermcolors(p):
             '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n'
             '<plist version="1.0">\n<dict>\n' + body + '</dict>\n</plist>\n')
 
+# ---------- Claude Code ----------
+# Nadpisania wbudowanego motywu "dark". Klucze to nazwy kolorów Claude Code; wartości tylko z palety
+# albo liczone w OKLCH z jej odcieni (ciemne tła diffów i bloków, błyski animacji).
+def claude_theme(v, p):
+    H   = v['hue']
+    rgb = lambda h: 'rgb(%d,%d,%d)' % tuple(round(c*255) for c in hex_to_rgb(h))
+    def brighter(h): return ok(*bright(hex_to_oklch(h)))
+    def shimmer(k):                              # jaśniejszy, mniej nasycony błysk animacji
+        L,C,h = ACCENTS[k]; return ok(min(L+0.12, 0.95), C*0.7, h)
+    def wash(k, L, C): return ok(L, C, ACCENTS[k][2])   # ciemne tło w odcieniu akcentu
+    indigo = ok(0.68, 0.110, 290)                # między blue a magenta, tylko do tęczy
+    # Claude = niebieski (spinner i jego błysk), Clawd biały; różowy zostaje dla wiadomości użytkownika
+    c = {
+        'claude': p['blue'], 'claudeShimmer': shimmer('blue'),
+        'clawd_body': p['brwhite'], 'clawd_background': p['bg'],
+        'briefLabelClaude': p['blue'], 'briefLabelYou': p['pink'],
+        'text': p['fg'], 'inverseText': p['bg'],
+        'inactive': ok(0.62, v['fgC'], H), 'inactiveShimmer': p['white'], 'subtle': p['split'],
+        'promptBorder': p['brblack'], 'promptBorderShimmer': p['white'],
+        'permission': p['brblue'], 'permissionShimmer': shimmer('blue'),
+        'suggestion': p['brblue'], 'remember': p['brblue'], 'ide': p['blue'], 'professionalBlue': p['blue'],
+        'claudeBlue_FOR_SYSTEM_SPINNER': p['blue'], 'claudeBlueShimmer_FOR_SYSTEM_SPINNER': p['brblue'],
+        'planMode': p['cyan'], 'background': p['cyan'],
+        'autoAccept': p['magenta'], 'autoAcceptShimmer': p['brmagenta'],
+        'skill': p['magenta'], 'merged': p['magenta'], 'effortUltra': p['magenta'], 'bashBorder': p['brmagenta'],
+        'success': p['brgreen'], 'error': p['brred'], 'warning': p['bryellow'], 'warningShimmer': shimmer('yellow'),
+        'fastMode': p['orange'], 'fastModeShimmer': brighter(p['orange']), 'chromeYellow': p['yellow'],
+        'diffAdded': wash('green', 0.38, 0.070), 'diffRemoved': wash('red', 0.38, 0.080),
+        'diffAddedDimmed': wash('green', 0.28, 0.035), 'diffRemovedDimmed': wash('red', 0.28, 0.040),
+        'diffAddedWord': wash('green', 0.47, 0.100), 'diffRemovedWord': wash('red', 0.47, 0.110),
+        'userMessageBackground': ok(0.35, 0.065, 350), 'userMessageBackgroundHover': ok(0.39, 0.075, 350),
+        'composerSidebarBackground': ok(0.245, v['bgC'], H), 'selectionBg': p['sel'],
+        'bashMessageBackgroundColor': wash('magenta', 0.28, 0.035), 'memoryBackgroundColor': wash('cyan', 0.28, 0.030),
+        'rate_limit_fill': p['brblue'], 'rate_limit_empty': p['split'],
+        'red_FOR_SUBAGENTS_ONLY': p['red'], 'orange_FOR_SUBAGENTS_ONLY': p['orange'],
+        'yellow_FOR_SUBAGENTS_ONLY': p['yellow'], 'green_FOR_SUBAGENTS_ONLY': p['green'],
+        'cyan_FOR_SUBAGENTS_ONLY': p['cyan'], 'blue_FOR_SUBAGENTS_ONLY': p['blue'],
+        'purple_FOR_SUBAGENTS_ONLY': p['magenta'], 'pink_FOR_SUBAGENTS_ONLY': p['pink'],
+        'rainbow_red': p['red'], 'rainbow_orange': p['orange'], 'rainbow_yellow': p['yellow'],
+        'rainbow_green': p['green'], 'rainbow_blue': p['blue'], 'rainbow_indigo': indigo, 'rainbow_violet': p['magenta'],
+        'rainbow_red_shimmer': p['brred'], 'rainbow_orange_shimmer': brighter(p['orange']),
+        'rainbow_yellow_shimmer': p['bryellow'], 'rainbow_green_shimmer': p['brgreen'],
+        'rainbow_blue_shimmer': p['brblue'], 'rainbow_indigo_shimmer': brighter(indigo),
+        'rainbow_violet_shimmer': p['brmagenta'],
+    }
+    return json.dumps({"name": v['file'], "base": "dark", "overrides": {k: rgb(h) for k,h in c.items()}}, indent=2) + "\n"
+
 # ---------- README ----------
 README = Template("""# Baba Is Dark
 
@@ -404,6 +452,18 @@ Blok `[palettes.baba_warm]` (albo `baba_cool`) z `starship/baba-palette.toml` wk
 Paleta zakłada, że `color_fg0` to ciemny tekst na pastelowych segmentach, a `color_fg1` to jasny tekst na szarych segmentach
 (czas, pixi), więc w formacie tych dwóch segmentów trzeba użyć `color_fg1` zamiast `color_fg0`.
 
+### Claude Code
+
+Skopiuj `claude-code/*.json` do `~/.claude/themes/` i w `~/.claude/settings.json` ustaw:
+
+```json
+"theme": "custom:baba-is-dark-warm"
+```
+
+(albo `custom:baba-is-dark-cool`), potem uruchom Claude Code ponownie albo wybierz motyw w `/theme`.
+Motyw nadpisuje wbudowany `dark`: akcent Claude (spinner i jego błysk) jest niebieski, Clawd biały, wiadomości użytkownika
+mają różowe tło, tekst, szarości i zaznaczenie są z wariantu, a tła diffów i bloków to ciemne odcienie akcentów policzone w OKLCH.
+
 ## Generowanie
 
 ```
@@ -412,7 +472,7 @@ python generator.py
 
 Kolory liczone są w OKLCH z parametrów w słownikach `ACCENTS` (wspólne akcenty) i `VARIANTS` (tło, temperatura, zaznaczenie)
 oraz jasności w funkcji `build()`. Skrypt zapisuje wszystkie pliki w repo, drukuje tabelę kontrastów WCAG
-i, jeśli istnieje `~/.config/wezterm/colors/`, kopiuje tam TOML-e.
+i, jeśli istnieją `~/.config/wezterm/colors/` albo `~/.claude/themes/`, kopiuje tam TOML-e i motywy Claude Code.
 """)
 
 def readme(built):
@@ -449,6 +509,10 @@ def main():
         write(os.path.join(HERE, 'iterm2', v['name']+'.itermcolors'), itermcolors(p))
         if os.path.isdir(INSTALL):
             write(os.path.join(INSTALL, v['file']+'.toml'), toml(v,p)); print(f"  installed -> {INSTALL}")
+        theme = claude_theme(v,p)
+        write(os.path.join(HERE, 'claude-code', v['file']+'.json'), theme)
+        if os.path.isdir(CLAUDE):
+            write(os.path.join(CLAUDE, v['file']+'.json'), theme); print(f"  installed -> {CLAUDE}")
     write(os.path.join(HERE, 'starship', 'baba-palette.toml'), starship(built))
     write(os.path.join(HERE, 'README.md'), readme(built))
     # preview

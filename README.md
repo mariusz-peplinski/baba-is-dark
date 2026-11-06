@@ -61,6 +61,18 @@ Blok `[palettes.baba_warm]` (albo `baba_cool`) z `starship/baba-palette.toml` wk
 Paleta zakłada, że `color_fg0` to ciemny tekst na pastelowych segmentach, a `color_fg1` to jasny tekst na szarych segmentach
 (czas, pixi), więc w formacie tych dwóch segmentów trzeba użyć `color_fg1` zamiast `color_fg0`.
 
+### Claude Code
+
+Skopiuj `claude-code/*.json` do `~/.claude/themes/` i w `~/.claude/settings.json` ustaw:
+
+```json
+"theme": "custom:baba-is-dark-warm"
+```
+
+(albo `custom:baba-is-dark-cool`), potem uruchom Claude Code ponownie albo wybierz motyw w `/theme`.
+Motyw nadpisuje wbudowany `dark`: akcent Claude (spinner i jego błysk) jest niebieski, Clawd biały, wiadomości użytkownika
+mają różowe tło, tekst, szarości i zaznaczenie są z wariantu, a tła diffów i bloków to ciemne odcienie akcentów policzone w OKLCH.
+
 ## Generowanie
 
 ```
@@ -69,4 +81,4 @@ python generator.py
 
 Kolory liczone są w OKLCH z parametrów w słownikach `ACCENTS` (wspólne akcenty) i `VARIANTS` (tło, temperatura, zaznaczenie)
 oraz jasności w funkcji `build()`. Skrypt zapisuje wszystkie pliki w repo, drukuje tabelę kontrastów WCAG
-i, jeśli istnieje `~/.config/wezterm/colors/`, kopiuje tam TOML-e.
+i, jeśli istnieją `~/.config/wezterm/colors/` albo `~/.claude/themes/`, kopiuje tam TOML-e i motywy Claude Code.
